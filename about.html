@@ -1,0 +1,164 @@
+<!-- about.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>  
+    <meta charset="UTF-8"/>
+    <title> My Portfolio </title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <!-- Skip to Main-->
+    <a href="#home" class="skip-link" tabindex="0">Skip to main content</a>
+
+    <!-- Header -->
+    <header>
+         <!-- Login Button -->
+        <a href="login.html" class="login-btn" role="button" 
+        aria-label="Login to admin panel" tabindex="0">
+        Log in
+        </a>
+
+
+        <!-- dark toggle -->
+        <button id="darkModeToggle" class="dark-toggle" 
+            onclick="toggleDarkMode()" 
+            aria-label="Toggle dark mode" 
+            role="button" tabindex="0">
+            <i id="darkModeIcon" class="fa-regular fa-moon"></i>
+        </button>
+
+        <h1>About</h1>
+
+        <nav>
+                <a href="index.html">Home</a> 
+                <a href="about.html">About</a> 
+                <a href="projects.html">Projects</a> 
+                <a href="contact.html">Contact</a> 
+        </nav>
+    </header>
+
+    <!-- Live Search -->
+    <div class="live-search">
+        <label for="search-input" class="sr-only">Search Page Content</label>
+        <input type="text" id="search-input" placeholder="Search page content..." aria-label="Search page content">
+    </div>
+
+    <!-- Main Content -->
+    <main id="home">
+            <!-- Waterfall Image -->
+            <figure class="waterfall">
+                <img src="images/waterfall.jpg" alt="Waterfall background">
+            </figure>
+
+            <!-- About Me Section -->
+            <section id="about" aria-labelledby="about-heading">
+                <h2 id="about-heading">Who I Am</h2>
+                <p> 
+                    Hello! I’m David Vanna, a Computer Information Technology student at Salem State University. 
+                    I’m passionate about technology, especially the hardware side of things. 
+                    My interest in tech began with a simple childhood problem: my computer wouldn’t work. 
+                    I was frustrated not knowing why, and that curiosity sparked my desire to learn the ins and outs of technology.
+                    Over time, I discovered that technology is much more than motherboards and CPUs. It spans areas like computer networking, web systems, and so much more. 
+                    Exploring these topics has fueled my goal to develop a broad skill set that will help me pursue a career I truly enjoy. 
+                    I’m continually building my knowledge, and I’m confident that with dedication and learning, I will thrive in this ever-evolving field.
+                    Like the ocean, I aim to keep moving and flowing toward the bright future I aspire to achieve, embracing challenges and growth along the way.
+                </p>
+
+                <!-- Side Note -->
+            <aside class="side-note" aria-label="Additional note">
+                <p><strong>Side Note:</strong> I’ve also explored music production, which has helped me develop a strong sense of creativity and discipline.</p>
+            </aside>
+     
+            </section>
+
+            <!-- Languages Section -->
+            <section id="skills-languages" aria-labelledby="skills-languages-heading">
+                <h2 id="skills-languages-heading">Languages I Have Worked With</h2>
+                <ul class="language-list">
+                    <li>HTML</li>
+                    <li>Python</li>
+                    <li>CSS</li>
+                    <li>Java</li>
+                </ul>
+            </section>
+
+            <!-- Skill Progress Section -->
+            <section id="skill-progress" aria-labelledby="skill-progress-heading">
+                <h2 id="skill-progress-heading">Skill Progress</h2>
+
+                <article class="skill">
+                    <h3>HTML</h3>
+                    <div class="progress-bar">
+                        <div class="fill" style="width: 70%;">70%</div>
+                    </div>
+                </article>
+
+                <article class="skill">
+                    <h3>CSS</h3>
+                    <div class="progress-bar">
+                        <div class="fill" style="width: 60%;">60%</div>
+                    </div>
+                </article>
+
+                <article class="skill">
+                    <h3>JavaScript</h3>
+                    <div class="progress-bar">
+                        <div class="fill" style="width: 50%;">50%</div>
+                    </div>
+                </article>
+
+                <p>
+                    <a href="files/my_resume.pdf" download class="resume-link">Download My Resume</a>
+                </p>
+            </section>
+    </main>
+
+
+        <!-- Floating Chat Button -->
+<button class="chat-button" 
+        onclick="toggleChat()" 
+        aria-label="Open chat window" 
+        role="button" 
+        tabindex="0">
+    💬
+</button>
+
+<!-- Chat Box -->
+<aside id="chat-box" class="chat-box" 
+       style="display:none;" 
+       aria-label="Chat window" 
+       role="region">
+    
+    <header class="chat-header">
+        <h3>Chat</h3>
+        <button class="close-chat" 
+                onclick="toggleChat()" 
+                aria-label="Close chat window" 
+                role="button" 
+                tabindex="0">
+            ✖
+        </button>
+    </header>
+
+    <div class="chat-messages" id="chat-messages">
+        <p>Hi there! How can I help you today?</p>
+    </div>
+
+    <input type="text" id="chat-input" 
+           placeholder="Type a message..." 
+           onkeydown="sendMessage(event)" 
+           aria-label="Type your message">
+</aside>
+
+    <!-- Footer -->
+<footer>
+        <p>&copy; <span id="year"></span> David Vanna</p>
+</footer>
+
+</body>
+
+</html>

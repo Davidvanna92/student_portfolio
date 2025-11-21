@@ -1,0 +1,102 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<html>
+
+ <head>  
+    <meta charset="UTF-8"/>
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <!-- Skip to Main-->
+    <a href="#home" class="skip-link" tabindex="0">Skip to main content</a>
+
+    <!-- Header -->
+    <header>
+         <!-- Login Button -->
+        <a href="login.html" class="login-btn" role="button" 
+        aria-label="Login to admin panel" tabindex="0">
+        Log in
+        </a>
+
+
+        <!-- dark toggle -->
+        <button id="darkModeToggle" class="dark-toggle" 
+            onclick="toggleDarkMode()" 
+            aria-label="Toggle dark mode" 
+            role="button" tabindex="0">
+            <i id="darkModeIcon" class="fa-regular fa-moon"></i>
+        </button>
+
+
+            <h1> Log in </h1>
+
+            <nav>
+                <a href="index.html">Home</a> 
+                <a href="about.html">About</a> 
+                <a href="projects.html">Projects</a> 
+                <a href="contact.html">Contact</a> 
+            </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main">
+        <section id="loginform"> 
+            <h2>Log in Here</h2> 
+            <form action="db/login.php" method="POST">
+                <input type="text" name="username" placeholder="Username" required><br><br>
+                <input type="password" name="password" placeholder="Password" required><br><br>
+                <input type="submit" value="Login">
+            </form>
+        </section> 
+    </main>
+
+    <!-- Floating Chat Button -->
+    <button class="chat-button" 
+            onclick="toggleChat()" 
+            aria-label="Open chat window" 
+            role="button" 
+            tabindex="0">
+        💬
+    </button>
+
+    <!-- Chat Box -->
+    <aside id="chat-box" class="chat-box" 
+        style="display:none;" 
+        aria-label="Chat window" 
+        role="region">
+        
+        <header class="chat-header">
+            <h3>Chat</h3>
+            <button class="close-chat" 
+                    onclick="toggleChat()" 
+                    aria-label="Close chat window" 
+                    role="button" 
+                    tabindex="0">
+                ✖
+            </button>
+        </header>
+
+        <div class="chat-messages" id="chat-messages">
+            <p>Hi there! How can I help you today?</p>
+        </div>
+
+        <input type="text" id="chat-input" 
+            placeholder="Type a message..." 
+            onkeydown="sendMessage(event)" 
+            aria-label="Type your message">
+    </aside>
+
+    <!-- Footer -->
+<footer>
+        <p>&copy; <span id="year"></span> David Vanna</p>
+</footer>
+
+</body>
+
+</html>

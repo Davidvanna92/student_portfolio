@@ -1,0 +1,132 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>  
+    <meta charset="UTF-8"/>
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <!-- Skip to Main-->
+    <a href="#home" class="skip-link" tabindex="0">Skip to main content</a>
+
+    <!-- Header -->
+    <header>
+         <!-- Login Button -->
+        <a href="login.html" class="login-btn" role="button" 
+        aria-label="Login to admin panel" tabindex="0">
+        Log in
+        </a>
+
+
+        <!-- dark toggle -->
+        <button id="darkModeToggle" class="dark-toggle" 
+            onclick="toggleDarkMode()" 
+            aria-label="Toggle dark mode" 
+            role="button" tabindex="0">
+            <i id="darkModeIcon" class="fa-regular fa-moon"></i>
+        </button>
+
+        <h1>Welcome to My Portfolio</h1>
+
+        <nav>
+                <a href="index.html">Home</a> 
+                <a href="about.html">About</a> 
+                <a href="projects.html">Projects</a> 
+                <a href="contact.html">Contact</a> 
+            </nav>
+    </header>
+
+   <!-- Live Search -->
+    <div class="live-search">
+        <label for="search-input" class="sr-only">Search Page Content</label>
+        <input type="text" id="search-input" placeholder="Search page content..." aria-label="Search page content">
+    </div>
+
+    <!-- Main Content -->
+    <main id="home">
+    <div class="home-wrapper">
+
+        <section id="home-content">
+            <h2>About Me</h2>
+            <p>
+                Hello, my name is David Vanna. I am currently a student at Salem State University, 
+                studying Computer Information Technology and exploring the many aspects of this field. 
+                Continuing my education later in life has given me a new perspective that 
+                it's never too late to make a change. 
+                I hope to inspire future generations not to be afraid to pursue something new, 
+                even if it feels like the right time has already passed.
+                Be like the ocean, always moving and always flowing toward the bright future you aspire to achieve.
+            </p>
+        </section>
+
+        <!-- Sidebar for Blog -->
+        <aside class="blog-sidebar" aria-label="Recent blog posts">
+            <h3>Recent Blog Posts</h3>
+            <ul>
+                <li><a href="https://www.w3schools.com/html/default.asp">Learning HTML Basics</a></li>
+                <li><a href="https://www.youtube.com/watch?v=1lEqpZB2ni4">Soothing Music</a></li>
+                <li><a href="https://www.salemstate.edu/">Sign up and Do What I'm Doing!</a></li>
+            </ul>
+        </aside>
+
+    </div>
+
+        <!-- Water Image with Link -->
+        <figure class="water-image">
+                <a href="https://www.youtube.com/watch?v=bn9F19Hi1Lk" target="_blank" rel="noopener noreferrer">
+                <img src="images/water.jpg" alt="Water background">
+                </a>
+        </figure>
+        
+    </main>
+    
+
+    <!-- Floating Chat Button -->
+    <button class="chat-button" 
+            onclick="toggleChat()" 
+            aria-label="Open chat window" 
+            role="button" 
+            tabindex="0">
+        💬
+    </button>
+
+<!-- Chat Box -->
+    <aside id="chat-box" class="chat-box" 
+        style="display:none;" 
+        aria-label="Chat window" 
+        role="region">
+        
+        <header class="chat-header">
+            <h3>Chat</h3>
+            <button class="close-chat" 
+                    onclick="toggleChat()" 
+                    aria-label="Close chat window" 
+                    role="button" 
+                    tabindex="0">
+                ✖
+            </button>
+        </header>
+
+        <div class="chat-messages" id="chat-messages">
+            <p>Hi there! How can I help you today?</p>
+        </div>
+
+        <input type="text" id="chat-input" 
+            placeholder="Type a message..." 
+            onkeydown="sendMessage(event)" 
+            aria-label="Type your message">
+    </aside>
+
+    <!-- Footer -->
+<footer>
+        <p>&copy; <span id="year"></span> David Vanna</p>
+</footer>
+
+</body>
+
+</html>

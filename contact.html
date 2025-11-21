@@ -1,0 +1,112 @@
+<!-- contact.html -->
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>  
+    <meta charset="UTF-8"/>
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <!-- Skip to Main-->
+    <a href="#home" class="skip-link" tabindex="0">Skip to main content</a>
+
+    <!-- Header -->
+    <header>
+         <!-- Login Button -->
+        <a href="login.html" class="login-btn" role="button" 
+        aria-label="Login to admin panel" tabindex="0">
+        Log in
+        </a>
+
+
+        <!-- dark toggle -->
+        <button id="darkModeToggle" class="dark-toggle" 
+            onclick="toggleDarkMode()" 
+            aria-label="Toggle dark mode" 
+            role="button" tabindex="0">
+            <i id="darkModeIcon" class="fa-regular fa-moon"></i>
+        </button>
+
+            <h1>Contact</h1>
+
+        <nav>
+                <a href="index.html">Home</a> 
+                <a href="about.html">About</a> 
+                <a href="projects.html">Projects</a> 
+                <a href="contact.html">Contact</a> 
+            </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main">
+        <section id="loginform" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact Information</h2>
+
+            <form name="contactForm"
+                  action="contact-form-handler.php"
+                  method="POST"
+                  onsubmit="return validateForm();">
+
+                <label for="name">Name</label><br>
+                <input id="name" type="text" name="name" placeholder="Your Name"><br><br>
+
+                <label for="email">Email</label><br>
+                <input id="email" type="email" name="email" placeholder="Your Email"><br><br>
+
+                <label for="message">Message</label><br>
+                <textarea id="message" name="message" placeholder="Your Message"></textarea><br>
+
+                <button type="submit">Send</button>
+
+            </form>
+        </section>
+    </main>
+
+    <!-- Floating Chat Button -->
+    <button class="chat-button" 
+            onclick="toggleChat()" 
+            aria-label="Open chat window" 
+            role="button" 
+            tabindex="0">
+        💬
+    </button>
+
+    <!-- Chat Box -->
+    <aside id="chat-box" class="chat-box" 
+        style="display:none;" 
+        aria-label="Chat window" 
+        role="region">
+        
+        <header class="chat-header">
+            <h3>Chat</h3>
+            <button class="close-chat" 
+                    onclick="toggleChat()" 
+                    aria-label="Close chat window" 
+                    role="button" 
+                    tabindex="0">
+                ✖
+            </button>
+        </header>
+
+        <div class="chat-messages" id="chat-messages">
+            <p>Hi there! How can I help you today?</p>
+        </div>
+
+        <input type="text" id="chat-input" 
+            placeholder="Type a message..." 
+            onkeydown="sendMessage(event)" 
+            aria-label="Type your message">
+    </aside>
+
+    <!-- Footer -->
+<footer>
+        <p>&copy; <span id="year"></span> David Vanna</p>
+</footer>
+
+</body>
+
+</html>
